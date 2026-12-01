@@ -302,7 +302,8 @@ function Results({ state, unlocked, unlock, onReplay, onStartOver, onEndings }: 
   const ending = story.endings[endingId];
   const beats = useMemo(() => beatsFor(endingId, ending), [endingId, ending]);
   const [step, setStep] = useState(0);
-  const [counted, setCounted] = useState(false);
+  // The count-off only plays for the Traditional M.A.S.H. Ending (as in the original app).
+  const [counted, setCounted] = useState(endingId !== '0');
   // Unlock once the count-off is over, so the header doesn't give the ending away early.
   useEffect(() => { if (counted && unlock(endingId)) setIsNew(true); }, [endingId, counted]); // eslint-disable-line react-hooks/exhaustive-deps
   const total = beats.length + 1; // + the fortune screen
